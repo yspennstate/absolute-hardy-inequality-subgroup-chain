@@ -1,0 +1,3 @@
+PASS  row j has 2^j elements, 1 <= j <= 6  
+PASS  weighted sum for the Fejer example, 1 <= L <= 12  
+PASS  ratio of the two sides over 360 coefficient choices below 96/7  largest 1.2682

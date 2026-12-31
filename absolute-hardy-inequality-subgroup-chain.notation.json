@@ -1,0 +1,299 @@
+{
+  "labels": {
+    "def:W": [
+      "1.1",
+      "2",
+      "section*.12"
+    ],
+    "def:annihilator": [
+      "2",
+      "3",
+      "section*.16"
+    ],
+    "def:chain": [
+      "1",
+      "2",
+      "section*.8"
+    ],
+    "def:character": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:class": [
+      "3.1",
+      "4",
+      "section*.20"
+    ],
+    "def:delay": [
+      "1",
+      "2",
+      "section*.10"
+    ],
+    "def:fejer": [
+      "4",
+      "4",
+      "section*.22"
+    ],
+    "def:fourier": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "def:group": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:layer": [
+      "1",
+      "2",
+      "section*.9"
+    ],
+    "def:norms": [
+      "1",
+      "1",
+      "section*.5"
+    ],
+    "def:nu": [
+      "1.4",
+      "2",
+      "section*.14"
+    ],
+    "def:pairing": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "def:poly": [
+      "1",
+      "1",
+      "section*.6"
+    ],
+    "def:rho": [
+      "1.1",
+      "2",
+      "section*.11"
+    ],
+    "def:shells": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "def:spacing": [
+      "3.1",
+      "3",
+      "section*.18"
+    ],
+    "def:span": [
+      "2",
+      "3",
+      "section*.15"
+    ],
+    "def:stopped": [
+      "3.1",
+      "4",
+      "section*.21"
+    ],
+    "def:sums": [
+      "3",
+      "3",
+      "section*.17"
+    ],
+    "def:terms": [
+      "3.1",
+      "3",
+      "section*.19"
+    ],
+    "def:valuation": [
+      "1.3",
+      "2",
+      "section*.13"
+    ],
+    "sec:example": [
+      "4",
+      "4",
+      "section.4"
+    ],
+    "sec:fixed": [
+      "3.1",
+      "3",
+      "subsection.3.1"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:layers": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:proof": [
+      "3",
+      "3",
+      "section.3"
+    ]
+  },
+  "pdf": "b25c2d405d9cda34a4c23bd3ca8184ea264e86d1fdb5c4fd22f12ff58a5d95ff",
+  "review": {
+    "items": {
+      "70:D": {
+        "reason": "A bounded multiplier in the statement and proof of the second lemma.",
+        "row": 0
+      },
+      "70:H": {
+        "reason": "The space of this row for a member of the chain.",
+        "row": 15
+      },
+      "70:J": {
+        "reason": "Number of nonempty sets in a remark, an example and the recalled theorem of Bedert.",
+        "row": 0
+      },
+      "70:K": {
+        "reason": "A trigonometric polynomial used in one proof to approximate a measure.",
+        "row": 0
+      },
+      "70:L^1": {
+        "reason": "The Lebesgue space of integrable functions, whose norm is in this row.",
+        "row": 5
+      },
+      "70:L^2": {
+        "reason": "The Lebesgue space of square integrable functions, whose norm is in this row.",
+        "row": 5
+      },
+      "70:L^\\infty": {
+        "reason": "The Lebesgue space of bounded functions, whose norm is in this row.",
+        "row": 5
+      },
+      "70:L_{j+r}": {
+        "reason": "The layer of this row with index j plus r.",
+        "row": 9
+      },
+      "70:S_i": {
+        "reason": "The set of this row with index i.",
+        "row": 7
+      },
+      "70:T": {
+        "reason": "A trigonometric polynomial in the statement and proof of the second lemma.",
+        "row": 0
+      },
+      "70:U_k": {
+        "reason": "The retained term of this row with index k.",
+        "row": 21
+      },
+      "70:\\Gamma_j": {
+        "reason": "The member of the chain of this row with index j.",
+        "row": 8
+      },
+      "70:\\Gamma_{j+1}": {
+        "reason": "The member of the chain of this row with index j plus one.",
+        "row": 8
+      },
+      "70:\\Gamma_{j+r+1}": {
+        "reason": "The member of the chain of this row with index j plus r plus one.",
+        "row": 8
+      },
+      "70:\\Gamma_{n+1}": {
+        "reason": "The next member of the chain of this row.",
+        "row": 8
+      },
+      "70:\\mathbbR": {
+        "reason": "The real line in the standard notation for the circle.",
+        "row": 0
+      },
+      "70:\\mathbbZ": {
+        "reason": "The integers in standard notation.",
+        "row": 0
+      },
+      "70:\\mathbbZ^d": {
+        "reason": "Integer lattice, which occurs only in the title of one reference.",
+        "row": 0
+      },
+      "70:\\mathbf": {
+        "reason": "Bold one denotes the indicator function in the definition of the stopping indicator of this row.",
+        "row": 21
+      },
+      "70:\\omega_r": {
+        "reason": "Hypothetical weights in the last remark of the example.",
+        "row": 0
+      },
+      "70:\\rho": {
+        "reason": "The number rho_r of this row for a fixed delay, and a positive threshold in the first lemma.",
+        "row": 11
+      },
+      "70:\\varepsilon": {
+        "reason": "An arbitrary positive number in one proof, tending to zero.",
+        "row": 0
+      },
+      "70:\\widehat": {
+        "reason": "The hat denotes the Fourier coefficient of this row, here of a measure.",
+        "row": 4
+      },
+      "70:a": {
+        "reason": "A fixed element of the dual group by which the spectrum is translated in one remark.",
+        "row": 0
+      },
+      "70:b_n": {
+        "reason": "Coefficient in the classical inequality of Hardy, recalled at the start of the paper.",
+        "row": 0
+      },
+      "70:b_{p_k}": {
+        "reason": "Coefficient at the k-th frequency in the recalled theorem of McGehee, Pigno and Smith.",
+        "row": 0
+      },
+      "70:d": {
+        "reason": "The differential in an integral.",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "The index of the sums s_i of this row.",
+        "row": 17
+      },
+      "70:j": {
+        "reason": "The index of the sets S_j of this row.",
+        "row": 7
+      },
+      "70:k": {
+        "reason": "Summation index, bound wherever it occurs.",
+        "row": 0
+      },
+      "70:n": {
+        "reason": "The index of the chain of subgroups in this row, and the summation index in the classical inequality.",
+        "row": 8
+      },
+      "70:o": {
+        "reason": "Standard order notation as the length L tends to infinity.",
+        "row": 0
+      },
+      "70:q": {
+        "reason": "An element of a subgroup in the proof of the second lemma.",
+        "row": 0
+      },
+      "70:q_1": {
+        "reason": "First modulus in the recalled theorem of Bedert.",
+        "row": 0
+      },
+      "70:q_2": {
+        "reason": "Second modulus in the recalled theorem of Bedert.",
+        "row": 0
+      },
+      "70:q_J": {
+        "reason": "Last modulus in the recalled theorem of Bedert.",
+        "row": 0
+      },
+      "70:t": {
+        "reason": "An element of the annihilator of this row.",
+        "row": 16
+      },
+      "70:x": {
+        "reason": "The variable on the circle in two examples.",
+        "row": 0
+      }
+    },
+    "source": "c0ad8d61a5623f4ce605fb68c09b0303287d71ea94ec14d2ef71fbdaa3ef222d"
+  },
+  "source": "c0ad8d61a5623f4ce605fb68c09b0303287d71ea94ec14d2ef71fbdaa3ef222d",
+  "version": "1.0"
+}

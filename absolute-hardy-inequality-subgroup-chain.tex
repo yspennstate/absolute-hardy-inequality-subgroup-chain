@@ -1,0 +1,352 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,array,longtable,booktabs,graphicx}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{code/}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\hypersetup{pdftitle={An absolute Hardy inequality along a chain of subgroups},pdfauthor={Yitzchak Shmalo}}
+\title{An absolute Hardy inequality along a chain of subgroups}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{42A05, 43A25, 42A16}
+\keywords{Hardy's inequality, Littlewood problem, trigonometric polynomials, compact abelian groups}
+\pagestyle{plain}
+\begin{document}
+\begin{abstract}
+Let $F$ be a trigonometric polynomial on a compact abelian group. Divide its frequencies into sets
+$S_0,S_1,\dots$, and suppose that $S_j$ lies in the $j$th member of a descending chain of subgroups of the
+dual group. We bound the sum over $j$ of $2^{-j}$ times the sum of the absolute values of the coefficients on
+$S_j$ by a constant times the $L^1$ norm of $F$. The hypothesis is a bound of the form $2^j\rho_r$ for the
+number of elements of $S_j$ that leave the chain after $r$ further steps, with
+$\sum_r(r+1)\rho_r$ finite. No ordering of the dual group is used, and the sets may be symmetric.
+For instance, if the coefficients $b_p$ of a trigonometric polynomial on the circle vanish unless
+$|p|<4^{v(p)}$, where $2^{v(p)}$ is the largest power of two dividing $p$, then
+$\sum_p2^{-v(p)}|b_p|\le(96/7)\|F\|_1$. Fej\'er kernels show that a bound for the size of
+$S_j$ alone does not suffice.
+\end{abstract}
+\maketitle
+\thispagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+Hardy's inequality bounds $\sum_{n\ge1}|b_n|/n$ by a multiple of the $L^1$ norm of $\sum_{n\ge0}b_ne^{2\pi inx}$.
+McGehee, Pigno and Smith \cite{MPS} proved that if $p_1<p_2<\cdots$ are integers, then
+$\sum_k|b_{p_k}|/k$ is at most an absolute constant times the $L^1$ norm of $\sum_kb_{p_k}e^{2\pi ip_kx}$. The order of
+the frequencies enters through their rank $k$. For spectra on both sides of zero one cannot replace the rank by the
+size of the frequency. The Fej\'er kernels have norm one, and the sum of their coefficients divided
+by $1+|n|$ is unbounded.
+
+Hanson \cite{Hanson} applies the theorem to sets of integers with multidimensional structure by ordering the fibres of a
+projection, improving earlier estimates of Petridis \cite{Petridis}. Fournier \cite{Fournier} proves Hardy and Paley inequalities for
+Vilenkin systems of odd order, for functions whose negatively indexed coefficients vanish. Bedert \cite[Theorem~8.2]{Bedert} proves a version of the construction in which the order is replaced by
+divisibility. The frequencies lie in disjoint residue classes to moduli $q_1\mid q_2\mid\cdots\mid q_J$, the number of
+frequencies grows by a factor larger than ten from one class to the next, and the $L^1$ norm of the
+sum of the corresponding exponentials is at least a constant times $J$.
+Here we prove an inequality for arbitrary coefficients in which the order is replaced by the position in a chain of
+subgroups, and the frequencies are allowed to leave the chain at different times.
+
+Let \phantomsection\label{def:group}$G$ be a compact abelian group with normalized Haar measure $\mu$, and let $\Lambda$ be its dual group, written
+additively. For \phantomsection\label{def:character}$p\in\Lambda$ let $e_p$ be the corresponding character, a function on $G$ of modulus one, so that
+$e_pe_q=e_{p+q}$ and $\overline{e_p}=e_{-p}$. For functions $f,g$ on $G$ write
+\phantomsection\label{def:pairing}$\langle f,g\rangle=\int_Gf\overline g\,d\mu$ and
+\phantomsection\label{def:fourier}$\widehat f(p)=\langle f,e_p\rangle$. The spectrum of $f$ is the set where $\widehat f$ does not vanish.
+We write \phantomsection\label{def:norms}$\|\cdot\|_1$, $\|\cdot\|_2$ and $\|\cdot\|_\infty$ for the norms of $L^1$, $L^2$ and $L^\infty$ of $\mu$.
+Let \phantomsection\label{def:poly}$F=\sum_{p\in\Lambda}b_pe_p$ be a trigonometric polynomial. Suppose that its spectrum is the union of pairwise disjoint finite sets
+\phantomsection\label{def:shells}$S_j$, $j\ge0$, all but finitely many empty. Let
+\phantomsection\label{def:chain}$\Gamma_n$, $n\ge0$, be subgroups of $\Lambda$ with $\Gamma_n\supseteq\Gamma_{n+1}$, equality being allowed, and put
+\phantomsection\label{def:layer}$L_n=\Gamma_n\setminus\Gamma_{n+1}$. These layers are disjoint.
+If $p\in S_j\cap L_{j+r}$ with \phantomsection\label{def:delay}$r\ge0$ we call $r$ the exit delay of $p$.
+
+\begin{theorem}\label{thm:main}
+Suppose that $S_j\subseteq\Gamma_j$ for every $j$ and that every element of the spectrum has an exit delay. Let
+\phantomsection\label{def:rho}$\rho_r\ge0$ be numbers with
+\begin{equation}\label{eq:counts}
+ \#(S_j\cap L_{j+r})\le2^j\rho_r\qquad(j,r\ge0),
+\end{equation}
+and suppose that \phantomsection\label{def:W}$W=\sum_{r\ge0}(r+1)\rho_r$ is finite. Then
+\begin{equation}\label{eq:main}
+ \sum_{j\ge0}2^{-j}\sum_{p\in S_j}|b_p|\le\frac{96}7\,W\,\|F\|_1 .
+\end{equation}
+\end{theorem}
+
+The inequality is invariant under translation of the spectrum, since multiplying $F$ by a character does not change its
+norm. So it is enough that the hypotheses hold for the sets $S_j+a$ with a fixed $a\in\Lambda$. For a given
+polynomial with finite exit delays some $W$ always exists, and the content of the theorem is that the bound depends on
+nothing else.
+
+The case in which every delay is zero reads as follows.
+
+\begin{corollary}\label{cor:layers}
+Suppose that $S_j\subseteq\Gamma_j\setminus\Gamma_{j+1}$ and $\#S_j\le2^j$ for every $j$. Then the left side of
+\eqref{eq:main} is at most $(96/7)\|F\|_1$. In particular, if also $|b_p|\ge1$ on the spectrum, then
+$\|F\|_1\ge\frac7{96}\sum_j2^{-j}\#S_j$.
+\end{corollary}
+
+If the sets have the largest possible size $2^j$ for $j<J$, the lower bound is $7J/96$, while
+$\|F\|_2$ is about $2^{J/2}$ when the coefficients have modulus one.
+
+\begin{corollary}\label{cor:circle}
+For a nonzero integer $p$ let \phantomsection\label{def:valuation}$2^{v(p)}$ be the largest power of two dividing $p$. Let
+$F(x)=\sum_pb_pe^{2\pi ipx}$ be a trigonometric polynomial on $\mathbb R/\mathbb Z$ with $b_p=0$ unless $p\ne0$ and
+$|p|<4^{v(p)}$. Then
+\[
+ \sum_p2^{-v(p)}|b_p|\le\frac{96}7\int_0^1|F(x)|\,dx .
+\]
+\end{corollary}
+
+\begin{proof}
+Take $\Gamma_n=2^n\mathbb Z$ and let $S_j$ be the set of $p$ in the spectrum with $v(p)=j$. Then
+$S_j\subseteq\Gamma_j\setminus\Gamma_{j+1}$. Its elements are $2^jm$ with $m$ odd and $|m|<2^j$. There are none for
+$j=0$ and $2^j$ of them for $j\ge1$. Corollary~\ref{cor:layers} applies.
+\end{proof}
+
+The set of frequencies in Corollary~\ref{cor:circle} is symmetric about zero, as shown in Figure~\ref{fig:hardy}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\linewidth]{fig_hardy.pdf}
+\caption{Left, the integers $p$ with $|p|<4^{v(p)}$ for $v(p)\le4$, placed at height $v(p)$. Row $j$ contains $2^j$ of them,
+symmetric about zero. Right, for the polynomial with coefficient one at all such $p$ with $v(p)\le J$, the
+norm $\|F\|_1$ (dots) and the lower bound $7J/96$ (dashed). Hollow squares show the weighted sum $S$ for
+the Fej\'er example of Section~\ref{sec:example} with $L=J$, for which the norm is at most two.}
+\label{fig:hardy}
+\end{figure}
+
+\begin{corollary}\label{cor:measures}
+Let \phantomsection\label{def:nu}$\nu$ be a complex measure on $G$ whose spectrum is a countable union of pairwise disjoint finite sets $S_j$ satisfying the hypotheses
+of Theorem~\ref{thm:main}. Then \eqref{eq:main} holds with $b_p=\widehat\nu(p)$ and the total variation of $\nu$ in place of
+$\|F\|_1$.
+\end{corollary}
+
+\begin{proof}
+Given finitely many $p$ and $\varepsilon>0$, there is a nonnegative trigonometric polynomial $K$ of integral one
+whose coefficients at these $p$ are within $\varepsilon$ of one. Apply the theorem to $K*\nu$. Its spectrum is a
+finite subset of that of $\nu$, and its norm is at most the total variation of $\nu$. The assertion follows as $\varepsilon\to0$ and the finite set increases.
+\end{proof}
+
+The proof of the theorem follows the pattern of \cite{MPS} with a stopping rule in place of the exponential factors. One adds
+unimodular combinations of characters, one from each set, and stops at a point when the sum becomes large. A decision made
+from terms in a smaller subgroup does not move the next term out of its layer. This keeps the
+terms orthogonal and removes from the error every one of the sets that lies deep enough in the chain.
+
+\section{Stopping inside a layer}\label{sec:layers}
+
+For a subgroup \phantomsection\label{def:span}$\Gamma$ of $\Lambda$ let $H_\Gamma$ be the set of $f\in L^2$ with spectrum in $\Gamma$.
+
+\begin{lemma}\label{lem:threshold}
+If $g\in H_\Gamma\cap L^\infty$ and $\rho>0$, then the indicator of $\{|g|\le\rho\}$ belongs to $H_\Gamma$.
+\end{lemma}
+
+\begin{proof}
+Let \phantomsection\label{def:annihilator}$\Gamma^\perp=\{t\in G:e_p(t)=1\text{ for all }p\in\Gamma\}$. For $p\notin\Gamma$ there is $t\in\Gamma^\perp$ with
+$e_p(t)\ne1$, by duality for the quotient $\Lambda/\Gamma$. The translate of $f$ by $t$ has coefficients $e_p(t)\widehat f(p)$. Hence $f\in L^2$
+belongs to $H_\Gamma$ if and only if every translate by an element of $\Gamma^\perp$ equals $f$ almost everywhere.
+This property passes from $g$ to the indicator of $\{|g|\le\rho\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:layer}
+If $T$ is a trigonometric polynomial with spectrum in $L_n$ and $D\in H_{\Gamma_{n+1}}\cap L^\infty$, then $DT$ has spectrum in
+$L_n$.
+\end{lemma}
+
+\begin{proof}
+If $p\in L_n$ and $q\in\Gamma_{n+1}$, then $p+q\in\Gamma_n$, and $p+q\notin\Gamma_{n+1}$ since otherwise $p\in\Gamma_{n+1}$. The
+spectrum of $De_p$ is that of $D$ translated by $p$, so it lies in $p+\Gamma_{n+1}\subseteq L_n$. Sum over the characters in $T$.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+Put \phantomsection\label{def:sums}$s_i=2^{-i}\sum_{p\in S_i}|b_p|$ and $S=\sum_is_i$. We estimate separately the part of $S$ coming from each delay.
+
+\subsection{Terms with a fixed delay}\label{sec:fixed}
+Fix $r$ with $\rho=\rho_r>0$ and put \phantomsection\label{def:spacing}$m=2r+6$. For each $j$ define \phantomsection\label{def:terms}$T_j$ by
+\begin{equation}\label{eq:terms}
+ T_j=2^{-j}\sum_{p\in S_j\cap L_{j+r}}\frac{b_p}{|b_p|}e_p .
+\end{equation}
+By \eqref{eq:counts} and orthogonality of characters,
+\begin{equation}\label{eq:Tj}
+ \|T_j\|_\infty\le\rho,\qquad \|T_j\|_2^2\le\rho2^{-j},\qquad
+ \langle F,T_j\rangle=2^{-j}\sum_{p\in S_j\cap L_{j+r}}|b_p| .
+\end{equation}
+
+Split the indices into the \phantomsection\label{def:class}$m$ residue classes modulo $m$. Within a class $c$ go through the finitely many indices $j$ with
+$S_j\ne\varnothing$ in decreasing order and define \phantomsection\label{def:stopped}$g_j$, $D_j$ and $U_j$ by
+\[
+ g_j=\sum_{\substack{k>j\\k\in c}}U_k,\qquad D_j=\mathbf 1_{\{|g_j|\le\rho\}},\qquad U_j=D_jT_j .
+\]
+At a point where $|g_j|\le\rho$ the next term adds at most $\rho$ to the modulus. Where $|g_j|>\rho$ all later terms vanish. So
+\begin{equation}\label{eq:sup}
+ |g_j|\le2\rho\quad\text{for all }j\in c,\qquad\Bigl|\sum_{j\in c}U_j\Bigr|\le2\rho .
+\end{equation}
+
+We claim that $U_j$ and $T_j-U_j$ have spectrum in $L_{j+r}$. Suppose this holds for the indices $k>j$ of the class. Then
+$U_k$ has spectrum in $L_{k+r}\subseteq\Gamma_{k+r}\subseteq\Gamma_{j+r+1}$, so $g_j\in H_{\Gamma_{j+r+1}}$. By
+Lemma~\ref{lem:threshold} also $D_j\in H_{\Gamma_{j+r+1}}$, and Lemma~\ref{lem:layer} with $n=j+r$ gives the claim for $j$.
+In particular the $U_j$ in a class are pairwise orthogonal.
+
+\subsection{The error}\label{sec:error}
+The indices of the class above $j$ are among $j+m,j+2m,\dots$. By orthogonality and \eqref{eq:Tj},
+\[
+ \|g_j\|_2^2\le\rho2^{-j}\sum_{k\ge1}2^{-km}=\frac{\rho2^{-j}}{2^m-1}.
+\]
+The function $T_j-U_j$ vanishes where $|g_j|\le\rho$ and is bounded by $\rho$. By Chebyshev's inequality,
+\begin{equation}\label{eq:error}
+ \|T_j-U_j\|_1\le\rho\,\mu\{|g_j|>\rho\}\le\frac{\|g_j\|_2^2}{\rho}\le\frac{2^{-j}}{2^m-1}.
+\end{equation}
+If $i>j+r$, then $S_i\subseteq\Gamma_i\subseteq\Gamma_{j+r+1}$ is disjoint from $L_{j+r}$. So only the $S_i$ with
+$i\le j+r$ contribute to $\langle F,T_j-U_j\rangle$, and
+\[
+ |\langle F,T_j-U_j\rangle|\le\|T_j-U_j\|_1\sum_{i\le j+r}\sum_{p\in S_i}|b_p|
+ \le\frac{2^{-j}}{2^m-1}\sum_{i\le j+r}2^is_i .
+\]
+Sum over all $j\ge0$. For fixed $i$ the sum of $2^{-j}$ over $j\ge\max(0,i-r)$ is at most $2^{1+r-i}$, so
+\begin{equation}\label{eq:totalerror}
+ \sum_j|\langle F,T_j-U_j\rangle|\le\frac{2^{r+1}}{2^m-1}\,S\le2^{r+2-m}S=2^{-r-4}S .
+\end{equation}
+
+\subsection{Conclusion}\label{sec:conclusion}
+By \eqref{eq:sup} the retained terms satisfy $|\sum_j\langle F,U_j\rangle|\le2m\rho_r\|F\|_1$. With \eqref{eq:Tj} and
+\eqref{eq:totalerror},
+\[
+ \sum_j2^{-j}\sum_{p\in S_j\cap L_{j+r}}|b_p|\le2(2r+6)\rho_r\|F\|_1+2^{-r-4}S .
+\]
+This also holds if $\rho_r=0$, since the left side is then zero. Sum over $r$. Every element of the spectrum has exactly one delay,
+$\sum_r2^{-r-4}=1/8$ and $2(2r+6)\le12(r+1)$. Therefore $S\le12W\|F\|_1+S/8$. Since $S$ is finite,
+\eqref{eq:main} follows. \qed
+
+\section{The size of the sets does not suffice}\label{sec:example}
+
+Let \phantomsection\label{def:fejer}$L\ge1$ be an integer, $N=2^L$, and let
+\[
+ F(x)=\sum_{0<|\ell|<N}\Bigl(1-\frac{|\ell|}N\Bigr)e^{2\pi i\ell x}
+\]
+be the Fej\'er kernel of order $N$ minus one. Then $\|F\|_1\le2$. Let $S_j$ be the set of $\ell$ with
+$2^j\le|\ell|<2^{j+1}$, for $0\le j<L$. Then $\#S_j=2^{j+1}$, and since the integers in $[2^j,2^{j+1})$ have sum
+$2^{j-1}(3\cdot2^j-1)$,
+\begin{equation}\label{eq:fejer}
+ S=\sum_{j<L}\Bigl(2-\frac{3\cdot2^j-1}N\Bigr)=2L-3+\frac{L+3}{2^L}.
+\end{equation}
+With $\Gamma_n=\mathbb Z$ for $n<L$ and $\Gamma_n=\{0\}$ for $n\ge L$, the hypotheses of the theorem hold with
+$\rho_r=2$ for $r<L$ and $\rho_r=0$ otherwise. Here $W=L(L+1)$. So the containment $S_j\subseteq\Gamma_j$, finite exit delays
+and the bound $\#S_j\le2\cdot2^j$ do not give \eqref{eq:main} with a constant independent of $L$. The
+example shows that the weights $r+1$ in $W$ cannot be replaced by weights $\omega_r$ with
+$\sum_{r<L}\omega_r=o(L)$. It does not decide whether they can be replaced by a constant.
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Is \eqref{eq:main} true with $\sum_r\rho_r$ in place of $W$?} The factor $r+1$ comes from the $m=2r+6$ residue
+classes, which make the squares of the norms in \eqref{eq:error} small enough to beat the $r$ sets $S_i$ with $j<i\le j+r$. The
+Fej\'er example is consistent with a constant weight.
+\item \emph{Can the subgroups be replaced by cosets?} In \cite[Theorem~8.2]{Bedert} the frequencies lie in residue classes that
+need not be those of a chain of subgroups. The claim on spectra in Section~\ref{sec:fixed} uses that a decision
+made in $\Gamma_{n+1}$ preserves $L_n$, and we do not know the right form of this for general cosets.
+\item \emph{What is the best constant in Corollary~\ref{cor:layers}?} The value $96/7$ comes from a convenient choice of $m$.
+\item \emph{Does the theorem hold on nonabelian compact groups, with irreducible representations in place of characters?} Lemma~\ref{lem:threshold}
+has an analogue for functions invariant under a closed normal subgroup. The unimodular coefficients in
+\eqref{eq:terms} would have to be replaced by unitary matrices, and the stopping rule by one for matrix-valued sums.
+\item \emph{Is there a common generalization with the theorem of McGehee, Pigno and Smith?} In a chain of convex subgroups of an ordered
+group, each $S_j$ may have elements at both ends of the order. A joint statement would use the rank within
+a layer and the position of the layer.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work forms part of the Math Brain project \cite{MathBrainRepo,MathBrainPaper}, a shared memory for mathematical research, and uses the
+Brain framework \cite{BrainFramework}. The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}. AI agents, OpenAI Codex and Claude (Anthropic), work on this project, connected to its shared research memory~\cite{MathBrainPaper}.
+
+\section*{Code and data availability}
+The programs are at \url{https://github.com/yspennstate/absolute-hardy-inequality-subgroup-chain}. The program \texttt{check.py} verifies
+the counts in Corollary~\ref{cor:circle} and the sum \eqref{eq:fejer} exactly, and evaluates both sides of Corollary~\ref{cor:circle} for
+random coefficients. The program \texttt{figures.py} draws the figure. No proof depends on these computations. The
+research method is described in the Math Brain repository at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). The research was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{\large Declaration of generative AI use}
+The use of bounded test functions built from unimodular sums is due to McGehee, Pigno and Smith~\cite{MPS}, and a construction in which divisibility
+replaces order is due to Bedert~\cite{Bedert}. New here are the inequality for arbitrary coefficients and the treatment of
+different exit delays.
+
+OpenAI Codex agents using GPT-6.3 Astra at high reasoning effort proposed and proved the inequality of Theorem~\ref{thm:main} for dyadic shells of vertical
+frequencies on the two-torus, together with the Fej\'er example. Another Codex agent examined that proof and confirmed the estimates.
+Claude Opus 5.6 (Anthropic) checked the proof, extended the theorem to compact abelian groups and general sets $S_j$, wrote the present proof of
+Lemma~\ref{lem:threshold}, the corollaries, the list of open problems and the text, compared the statements about earlier work with the sources, and wrote
+\texttt{check.py} and \texttt{figures.py}. No formal proof assistant was used. The author takes full
+responsibility for every mathematical claim, every citation and any remaining error.
+
+\begin{thebibliography}{9}
+\bibitem{Bedert}
+B.~Bedert, \emph{Large sum-free subsets of sets of integers via $L^1$-estimates for trigonometric series}, preprint, 2025,
+\href{https://arxiv.org/abs/2502.08624}{arXiv:2502.08624}.
+
+\bibitem{Fournier}
+J.~J.~F.~Fournier, \emph{Hardy and Paley inequalities for fully-odd Vilenkin systems}, preprint, 1996,
+\url{https://personal.math.ubc.ca/~fournier/hardy.pdf}.
+
+\bibitem{Hanson}
+B.~Hanson, \emph{Littlewood's problem for sets with multidimensional structure}, Int. Math. Res. Not. IMRN \textbf{2021}, no.~21, 16736--16750,
+\href{https://doi.org/10.1093/imrn/rnaa043}{doi:10.1093/imrn/rnaa043}.
+
+\bibitem{MPS}
+O.~C.~McGehee, L.~Pigno and B.~Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann. of Math. (2)
+\textbf{113} (1981), no.~3, 613--618, \href{https://doi.org/10.2307/2007000}{doi:10.2307/2007000}.
+
+\bibitem{Petridis}
+G.~Petridis, \emph{The $L^1$-norm of exponential sums in $\mathbb Z^d$}, Math. Proc. Cambridge Philos. Soc. \textbf{154} (2013), no.~3, 381--392,
+\href{https://doi.org/10.1017/S0305004112000588}{doi:10.1017/S0305004112000588}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research}, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+Section and page numbers link to the places where the symbols are introduced.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}cc@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$G,\mu,\Lambda$ & Compact abelian group, its normalized Haar measure and its dual group & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:group]{\pageref*{def:group}}}\\
+$p,e_p$ & Element of the dual group and the corresponding character & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:character]{\pageref*{def:character}}}\\
+$\langle f,g\rangle$ & Integral of $f$ times the conjugate of $g$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:pairing]{\pageref*{def:pairing}}}\\
+$\widehat f(p)$ & Fourier coefficient & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:fourier]{\pageref*{def:fourier}}}\\
+$\|\cdot\|_1,\|\cdot\|_2,\|\cdot\|_\infty$ & Norms of the Lebesgue spaces of the Haar measure & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:norms]{\pageref*{def:norms}}}\\
+$F,b_p$ & Trigonometric polynomial and its coefficients & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:poly]{\pageref*{def:poly}}}\\
+$S_j$ & Disjoint finite sets whose union is the spectrum & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:shells]{\pageref*{def:shells}}}\\
+$\Gamma_n$ & Descending chain of subgroups of the dual group & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:chain]{\pageref*{def:chain}}}\\
+$L_n$ & Layer of elements that leave the chain after step $n$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:layer]{\pageref*{def:layer}}}\\
+$r$ & Exit delay, the number of further steps before leaving the chain & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:delay]{\pageref*{def:delay}}}\\
+$\rho_r$ & Normalized bound for the number of elements with delay $r$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:rho]{\pageref*{def:rho}}}\\
+$W$ & Weighted sum of the bounds over the delays & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:W]{\pageref*{def:W}}}\\
+$v(p)$ & Exponent of the largest power of two dividing $p$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:valuation]{\pageref*{def:valuation}}}\\
+$\nu$ & Complex measure on the group & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:nu]{\pageref*{def:nu}}}\\
+$\Gamma,H_\Gamma$ & Subgroup and the space of square integrable functions with spectrum in it & \mbox{\hyperref[sec:layers]{\ref*{sec:layers}}} & \mbox{\hyperref[def:span]{\pageref*{def:span}}}\\
+$\Gamma^\perp$ & Annihilator of a subgroup in the compact group & \mbox{\hyperref[sec:layers]{\ref*{sec:layers}}} & \mbox{\hyperref[def:annihilator]{\pageref*{def:annihilator}}}\\
+$s_i,S$ & Weighted sum of absolute coefficients on one set and the total & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:sums]{\pageref*{def:sums}}}\\
+$m$ & Number of residue classes used for a fixed delay & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:spacing]{\pageref*{def:spacing}}}\\
+$T_j$ & Normalized unimodular sum over the elements of one set with a fixed delay & \mbox{\hyperref[sec:fixed]{\ref*{sec:fixed}}} & \mbox{\hyperref[def:terms]{\pageref*{def:terms}}}\\
+$c$ & Residue class of indices & \mbox{\hyperref[sec:fixed]{\ref*{sec:fixed}}} & \mbox{\hyperref[def:class]{\pageref*{def:class}}}\\
+$g_j,D_j,U_j$ & Sum of the earlier retained terms, stopping indicator and retained term & \mbox{\hyperref[sec:fixed]{\ref*{sec:fixed}}} & \mbox{\hyperref[def:stopped]{\pageref*{def:stopped}}}\\
+$L,N$ & Integer and order of the kernel in the Fej\'er example & \mbox{\hyperref[sec:example]{\ref*{sec:example}}} & \mbox{\hyperref[def:fejer]{\pageref*{def:fejer}}}\\
+\end{longtable}
+\endgroup
+\end{document}
